@@ -1,0 +1,123 @@
+﻿<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="NamazVaktim.MainPage"
+    BackgroundColor="{StaticResource BackgroundColor}">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <VerticalStackLayout Padding="20" Spacing="5">
+
+            <Grid ColumnDefinitions="*,Auto">
+
+                <Label x:Name="lblLocation"
+                       Text="📍 Konum yükleniyor..."
+                       TextColor="{StaticResource GoldColor}"
+                       FontSize="18"/>
+
+                <Label Grid.Column="1"
+                       Text="Yenile"
+                       TextColor="#3B82F6"
+                       FontSize="16"
+                       Padding="10,0">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRefreshLocation"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+            </Grid>
+
+            <Label x:Name="lblDate"
+                   TextColor="{StaticResource GoldColor}"
+                   FontSize="14"/>
+
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        x:Name="PrayerList">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Grid Padding="15"
+                          ColumnDefinitions="*,80,70">
+
+                        <!-- VAKİT -->
+                        <Label Text="{Binding Name}"
+                               FontSize="18">
+
+                            <Label.Triggers>
+
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsCurrent}"
+                                             Value="True">
+
+                                    <Setter Property="TextColor"
+                                            Value="{StaticResource GreenColor}" />
+
+                                    <Setter Property="FontAttributes"
+                                            Value="Bold"/>
+
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsCurrent}"
+                                             Value="False">
+
+                                    <Setter Property="TextColor"
+                                            Value="{StaticResource GoldColor}" />
+
+                                </DataTrigger>
+
+                            </Label.Triggers>
+
+                        </Label>
+
+                        <!-- SAAT -->
+                        <Label Grid.Column="1"
+                               Text="{Binding Time}"
+                               FontSize="18"
+                               HorizontalTextAlignment="End">
+
+                            <Label.Triggers>
+
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsCurrent}"
+                                             Value="True">
+
+                                    <Setter Property="TextColor"
+                                            Value="{StaticResource GreenColor}" />
+
+                                </DataTrigger>
+
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsCurrent}"
+                                             Value="False">
+
+                                    <Setter Property="TextColor"
+                                            Value="White" />
+
+                                </DataTrigger>
+
+                            </Label.Triggers>
+
+                        </Label>
+
+                        <!-- SWITCH -->
+                        <Switch Grid.Column="2"
+                                IsToggled="{Binding IsActive}"
+                                Toggled="OnSwitchChanged"
+                                OnColor="{StaticResource GreenColor}"
+                                HorizontalOptions="End"/>
+
+                    </Grid>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
